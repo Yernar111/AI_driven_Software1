@@ -9,6 +9,7 @@ A single-page multilingual portfolio for Suinullayev Yernar, a third-year Comput
 - Responsive anchor navigation with a mobile menu
 - Education, academic portfolio, achievements, hobbies, skills, projects, roadmap and contact sections
 - Supplied personal portrait and achievement photographs
+- Clickable certificate gallery with an accessible full-size image viewer
 - Accessible focus styles, meaningful image descriptions and reduced-motion support
 - Static production output suitable for InfinityFree hosting
 - No backend, authentication, analytics or personal-data collection

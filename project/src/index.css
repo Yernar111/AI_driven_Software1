@@ -127,10 +127,16 @@ h1 { max-width: 700px; margin-bottom: 26px; font-size: clamp(48px, 7vw, 84px); f
 .achievement-item { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.86); font-size: 12px; line-height: 1.5; }
 .achievement-item svg { flex: 0 0 auto; color: var(--green); }
 .certificate-strip { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 14px; margin-top: 42px; }
-.certificate-thumb { height: 132px; overflow: hidden; background: #d7d5cc; }
+.certificate-thumb { display: block; width: 100%; height: 132px; padding: 0; overflow: hidden; border: 0; background: #d7d5cc; text-align: left; }
 .certificate-thumb:first-child { height: 170px; margin-top: -38px; }
 .certificate-thumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .5s ease, filter .5s ease; }
-.certificate-thumb:hover img { transform: scale(1.04); filter: saturate(1); }
+.certificate-thumb:hover img, .certificate-thumb:focus-visible img { transform: scale(1.04); filter: saturate(1); }
+.lightbox { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 28px; background: rgba(9, 17, 14, .88); animation: lightbox-in .2s ease-out; }
+.lightbox-panel { position: relative; display: grid; place-items: center; max-width: 96vw; max-height: 92vh; }
+.lightbox-panel img { display: block; max-width: 92vw; max-height: 86vh; width: auto; height: auto; object-fit: contain; box-shadow: 0 24px 70px rgba(0, 0, 0, .4); }
+.lightbox-close { position: absolute; z-index: 1; top: -18px; right: -18px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: #17231f; color: var(--white); transition: background .2s ease, transform .2s ease; }
+.lightbox-close:hover { background: var(--green-dark); transform: rotate(5deg); }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 
 .hobby-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; }
 .hobby-card { position: relative; min-height: 260px; padding: 27px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.045); }
@@ -269,6 +275,9 @@ h1 { max-width: 700px; margin-bottom: 26px; font-size: clamp(48px, 7vw, 84px); f
   .discipline-grid { grid-template-columns: 1fr; }
   .certificate-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
   .certificate-thumb, .certificate-thumb:first-child { height: 115px; margin-top: 0; }
+  .lightbox { padding: 18px; }
+  .lightbox-panel img { max-width: 94vw; max-height: 82vh; }
+  .lightbox-close { top: -14px; right: -8px; }
   .hobby-grid, .skills-grid { grid-template-columns: 1fr; }
   .hobby-card, .hobby-card--large { min-height: 230px; }
   .hobby-card-top { margin-bottom: 54px; }
@@ -291,4 +300,5 @@ h1 { max-width: 700px; margin-bottom: 26px; font-size: clamp(48px, 7vw, 84px); f
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .lightbox { animation: none; }
 }

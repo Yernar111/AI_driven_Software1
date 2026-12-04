@@ -45,6 +45,7 @@ This project is a static, single-page personal portfolio for Suinullayev Yernar.
 - All main sections remain available through anchor navigation.
 - The mobile menu and three-language selector work with keyboard access.
 - The portfolio contains all three project descriptions, listed disciplines, achievements, skills and roadmap steps.
+- Certificate and award photographs open in a keyboard-accessible viewer with Escape and outside-click dismissal.
 - External professional links open safely in a new tab.
 - No horizontal overflow is introduced at mobile widths.
 - `npm run build` completes successfully and creates `dist/`.
