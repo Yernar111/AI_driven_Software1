@@ -74,6 +74,9 @@ h1 { max-width: 700px; margin-bottom: 26px; font-size: clamp(48px, 7vw, 84px); f
 .portrait-frame { position: absolute; z-index: 2; top: 0; right: 3%; width: min(350px, 80%); aspect-ratio: .74; overflow: hidden; background: #283a32; box-shadow: 28px 31px 0 rgba(227,164,107,.14); }
 .portrait-frame::after { position: absolute; inset: 0; background: linear-gradient(145deg, transparent 55%, rgba(13,26,22,.46)); content: ''; }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.78) contrast(1.06); }
+.image-fallback-label { display: none; align-items: center; justify-content: center; padding: 20px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+.portrait-frame--fallback { display: grid; place-items: center; background: var(--soft); }
+.portrait-frame--fallback .image-fallback-label, .certificate-thumb--fallback .image-fallback-label, .lightbox-panel--fallback .image-fallback-label { display: flex; }
 .portrait-caption { position: absolute; z-index: 1; right: 18px; bottom: 17px; left: 18px; display: flex; justify-content: space-between; color: rgba(255,255,255,.76); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
 .hero-orbit { position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; transform: rotate(-22deg); }
 .hero-orbit--one { top: 32px; right: -7px; width: 390px; height: 510px; }
@@ -134,6 +137,7 @@ h1 { max-width: 700px; margin-bottom: 26px; font-size: clamp(48px, 7vw, 84px); f
 .lightbox { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 28px; background: rgba(9, 17, 14, .88); animation: lightbox-in .2s ease-out; }
 .lightbox-panel { position: relative; display: grid; place-items: center; max-width: 96vw; max-height: 92vh; }
 .lightbox-panel img { display: block; max-width: 92vw; max-height: 86vh; width: auto; height: auto; object-fit: contain; box-shadow: 0 24px 70px rgba(0, 0, 0, .4); }
+.lightbox-panel--fallback { width: min(420px, 82vw); min-height: 180px; background: var(--white); }
 .lightbox-close { position: absolute; z-index: 1; top: -18px; right: -18px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: #17231f; color: var(--white); transition: background .2s ease, transform .2s ease; }
 .lightbox-close:hover { background: var(--green-dark); transform: rotate(5deg); }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }

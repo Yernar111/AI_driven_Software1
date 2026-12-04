@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -41,7 +41,28 @@ const projectTech = {
   qwenRag: ['Python', 'Qwen2.5-0.5B-Instruct', 'Qdrant', 'RAG', 'FastAPI'],
 };
 
-type CertificateImage = { src: string; alt: string }; 
+type CertificateImage = { src: string; alt: string };
+
+function isLanguage(value: string | null): value is Language {
+  return value === 'ru' || value === 'kz' || value === 'en';
+}
+
+function readStoredLanguage(): Language {
+  try {
+    const saved = window.localStorage.getItem('yernar-language');
+    return isLanguage(saved) ? saved : 'ru';
+  } catch {
+    return 'ru';
+  }
+}
+
+function storeLanguage(language: Language): void {
+  try {
+    window.localStorage.setItem('yernar-language', language);
+  } catch {
+    // In-memory state still keeps language switching functional when storage is unavailable.
+  }
+}
 
 function SectionIntro({ eyebrow, title, body, light = false }: { eyebrow: string; title: string; body: string; light?: boolean }) {
   return (
@@ -58,24 +79,68 @@ function TagList({ items }: { items: string[] }) {
 }
 
 function App() {
-  const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('yernar-language');
-    return saved === 'ru' || saved === 'kz' || saved === 'en' ? saved : 'ru';
-  });
+  const [language, setLanguage] = useState<Language>(readStoredLanguage);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateImage | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const lastCertificateTriggerRef = useRef<HTMLButtonElement | null>(null);
   const copy: Copy = translations[language];
+  const metadata = copy.metadata;
 
   useEffect(() => {
-    localStorage.setItem('yernar-language', language);
+    storeLanguage(language);
     document.documentElement.lang = documentLanguageCodes[language];
   }, [language]);
 
   useEffect(() => {
+    document.title = metadata.title;
+
+    const metadataTags = [
+      { selector: 'meta[name="description"]', content: metadata.description },
+      { selector: 'meta[property="og:title"]', content: metadata.title },
+      { selector: 'meta[property="og:description"]', content: metadata.description },
+      { selector: 'meta[name="twitter:title"]', content: metadata.title },
+      { selector: 'meta[name="twitter:description"]', content: metadata.description },
+    ];
+
+    metadataTags.forEach(({ selector, content }) => {
+      const element = document.querySelector<HTMLMetaElement>(selector);
+      if (element) element.content = content;
+    });
+  }, [metadata]);
+
+  useEffect(() => {
     if (!selectedCertificate) return;
 
+    const dialog = dialogRef.current;
+    const closeButton = dialog?.querySelector<HTMLButtonElement>('.lightbox-close');
+    closeButton?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedCertificate(null);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setSelectedCertificate(null);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialog) return;
+
+      const focusableElements = Array.from(dialog.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((element) => !element.hasAttribute('disabled') && !element.hasAttribute('hidden'));
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -85,6 +150,7 @@ function App() {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
+      lastCertificateTriggerRef.current?.focus();
     };
   }, [selectedCertificate]);
 
@@ -143,7 +209,8 @@ function App() {
             </div>
             <div className="hero-visual">
               <div className="portrait-frame">
-                <img src={portrait} alt={copy.hero.portraitAlt} />
+                <img src={portrait} alt={copy.hero.portraitAlt} onError={(event) => { event.currentTarget.hidden = true; event.currentTarget.parentElement?.classList.add('portrait-frame--fallback'); }} />
+                <span className="image-fallback-label">{copy.ui.imageUnavailable}</span>
                 <div className="portrait-caption"><span>01 / 07</span><span>{copy.hero.location}</span></div>
               </div>
               <div className="hero-orbit hero-orbit--one" />
@@ -181,7 +248,7 @@ function App() {
               <div className="achievement-panel"><div className="panel-heading"><span className="index-label index-label--accent">B</span><div><h3>{copy.portfolio.achievements}</h3><p>{copy.portfolio.achievementNote}</p></div></div><div className="achievement-list"><div className="achievement-item"><Trophy size={19} /><span>{copy.achievements.icpc}</span></div><div className="achievement-item"><Trophy size={19} /><span>{copy.achievements.dataquest}</span></div><div className="achievement-item"><Trophy size={19} /><span>{copy.achievements.olympiad}</span></div></div></div>
             </div>
             <div className="certificate-strip" aria-label={copy.ui.achievementGallery}>
-              {certificateImages.map((certificate) => <button className="certificate-thumb" type="button" key={certificate.src} onClick={() => setSelectedCertificate(certificate)} aria-label={`${copy.ui.openCertificate}: ${certificate.alt}`}><img src={certificate.src} alt={certificate.alt} loading="lazy" /></button>)}
+              {certificateImages.map((certificate) => <button className="certificate-thumb" type="button" key={certificate.src} onClick={(event) => { lastCertificateTriggerRef.current = event.currentTarget; setSelectedCertificate(certificate); }} aria-label={`${copy.ui.openCertificate}: ${certificate.alt}`}><img src={certificate.src} alt={certificate.alt} loading="lazy" onError={(event) => { event.currentTarget.hidden = true; event.currentTarget.parentElement?.classList.add('certificate-thumb--fallback'); }} /><span className="image-fallback-label">{copy.ui.imageUnavailable}</span></button>)}
             </div>
           </div>
         </section>
@@ -209,7 +276,7 @@ function App() {
         <section className="contact-section" id="contact"><div className="page-width"><div className="contact-grid"><SectionIntro eyebrow={copy.contact.eyebrow} title={copy.contact.title} body={copy.contact.body} light /><div className="contact-links"><a className="contact-link" href="https://www.linkedin.com/in/yernar-suinullayev" target="_blank" rel="noreferrer"><span className="contact-icon"><Linkedin size={21} /></span><span><small>{copy.contact.linkedin}</small>yernar-suinullayev</span><ArrowUpRight size={18} /></a><a className="contact-link" href="https://github.com/Yernar111/DL" target="_blank" rel="noreferrer"><span className="contact-icon"><Github size={21} /></span><span><small>{copy.contact.github}</small>Yernar111</span><ArrowUpRight size={18} /></a></div></div><div className="privacy-note"><span>{copy.contact.privacyTitle}</span><p>{copy.contact.privacy}</p></div></div></section>
       </main>
 
-      {selectedCertificate && <div className="lightbox" role="dialog" aria-modal="true" aria-label={selectedCertificate.alt} onClick={() => setSelectedCertificate(null)}><div className="lightbox-panel" onClick={(event) => event.stopPropagation()}><button className="lightbox-close" type="button" onClick={() => setSelectedCertificate(null)} aria-label={copy.ui.closeViewer} autoFocus><X size={22} /></button><img src={selectedCertificate.src} alt={selectedCertificate.alt} /></div></div>}
+      {selectedCertificate && <div className="lightbox" ref={dialogRef} role="dialog" aria-modal="true" aria-label={selectedCertificate.alt} tabIndex={-1} onClick={() => setSelectedCertificate(null)}><div className="lightbox-panel" onClick={(event) => event.stopPropagation()}><button className="lightbox-close" type="button" onClick={() => setSelectedCertificate(null)} aria-label={copy.ui.closeViewer}><X size={22} /></button><img src={selectedCertificate.src} alt={selectedCertificate.alt} onError={(event) => { event.currentTarget.hidden = true; event.currentTarget.parentElement?.classList.add('lightbox-panel--fallback'); }} /><span className="image-fallback-label">{copy.ui.imageUnavailable}</span></div></div>}
 
       <footer className="site-footer"><div className="page-width footer-inner"><a className="brand brand--footer" href="#home"><span className="brand-mark">SY</span><span className="brand-name">{copy.identity.name}</span></a><p>{copy.footer.line}</p><div className="footer-right"><span>{copy.footer.rights}</span><a href="https://www.linkedin.com/in/yernar-suinullayev" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a><a href="https://github.com/Yernar111/DL" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a></div></div></footer>
     </div>

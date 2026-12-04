@@ -22,13 +22,16 @@ This project is a static, single-page personal portfolio for Suinullayev Yernar.
 - Keep content in the translation dictionaries rather than embedding new prose in presentation markup.
 - Keep the interface responsive from mobile to desktop.
 - Preserve visible focus states and `prefers-reduced-motion` support.
+- Keep modal focus inside open dialogs and restore focus to the triggering control after close.
+- Provide graceful localized fallbacks for missing local images.
 - Do not add packages unless the existing stack cannot reasonably support the requirement.
 
 ## Language requirements
 
 - Russian is the default language for a first visit.
 - Russian, Kazakh and English must remain complete and switchable.
-- Persist the selected language in local storage and update the document `lang` attribute.
+- Persist the selected language in local storage and update the document `lang` attribute; storage failures must fall back to in-memory state.
+- Update page title, description, Open Graph and Twitter metadata with the selected language.
 - Keep technical names, model names, repository names and URLs unchanged.
 - Do not leave essential copy in only one language.
 
@@ -45,8 +48,9 @@ This project is a static, single-page personal portfolio for Suinullayev Yernar.
 - All main sections remain available through anchor navigation.
 - The mobile menu and three-language selector work with keyboard access.
 - The portfolio contains all three project descriptions, listed disciplines, achievements, skills and roadmap steps.
-- Certificate and award photographs open in a keyboard-accessible viewer with Escape and outside-click dismissal.
+- Certificate and award photographs open in a keyboard-accessible viewer with focus trapping, focus restoration, Escape and outside-click dismissal.
 - External professional links open safely in a new tab.
+- The application remains static with no authentication, backend, database, form submission or data collection.
 - No horizontal overflow is introduced at mobile widths.
 - `npm run build` completes successfully and creates `dist/`.
 - The site remains deployable as static files on InfinityFree.

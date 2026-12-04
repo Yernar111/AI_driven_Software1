@@ -5,8 +5,11 @@ A single-page multilingual portfolio for Suinullayev Yernar, a third-year Comput
 ## Features
 
 - Russian-first interface with Russian, Kazakh and English translations
-- Persistent language selection through local browser storage
+- Localized page title, description, Open Graph and Twitter metadata
+- Persistent language selection through local browser storage with an in-memory fallback
 - Responsive anchor navigation with a mobile menu
+- Focus-managed certificate dialog with keyboard navigation and Escape-to-close
+- Graceful localized fallbacks when a local image cannot load
 - Education, academic portfolio, achievements, hobbies, skills, projects, roadmap and contact sections
 - Supplied personal portrait and achievement photographs
 - Clickable certificate gallery with an accessible full-size image viewer
