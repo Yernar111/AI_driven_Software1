@@ -53,4 +53,6 @@ This project is a static, single-page personal portfolio for Suinullayev Yernar.
 - The application remains static with no authentication, backend, database, form submission or data collection.
 - No horizontal overflow is introduced at mobile widths.
 - `npm run build` completes successfully and creates `dist/`.
+- Keep TypeScript at 5.6.3; ESLint packages must officially support the installed TypeScript version.
+- After dependency updates run `npm ci`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm audit` and `npm audit --omit=dev`; all must pass with zero vulnerabilities.
 - The site remains deployable as static files on InfinityFree.

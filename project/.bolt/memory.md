@@ -19,18 +19,21 @@
 
 ## Decisions, constraints & rationale
 
-- Localized metadata implemented: per-language title/description in translation dictionaries, dynamic updates to `document.title`, meta description, Open Graph, and Twitter tags on language switch; Russian metadata is the static HTML fallback.
-- Verification baseline (all passed on last run): `npm ci`, `npm run build`, `npm run lint`, `npm run typecheck`; `dist/` builds with all five image assets present.
-- Translation dictionaries audited: identical structural keys across ru/kk/en, matching array lengths, same sections; no untranslated essential text found (nav, buttons, education, disciplines, achievements, hobbies, skills, projects, roadmap, contacts, privacy, a11y labels/alt text).
-- UTF-8 verified throughout; Kazakh-specific characters (Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і) render correctly; no replacement characters.
+- Dependency security update completed (2025 cycle): all 13 prior audit advisories resolved via `npm audit fix` (no `--force`). Only build-tool/ESLint internals changed; runtime deps untouched (React 18.3.1, React DOM 18.3.1, lucide-react 0.446.0). Package count reduced 272 → 244.
+- TypeScript pinned at **5.6.3** — preserve it. typescript-eslint packages at **8.74.0** (peer range officially supports TS 5.6.3); do not downgrade to 8.8.1.
+- `eslint-plugin-react-hooks` stays on 5.1.0 release-candidate — deliberately left alone to avoid breaking changes.
+- ESLint 9.39.5 prints an upstream deprecation notice (warning only, not a vulnerability); fixing it requires a major version change — out of scope per no-breaking-changes constraint.
+- Verification baseline (all passed after update): `npm ci` (0 vulnerabilities), `npm run build` (dist with all five images), `npm run lint` (no warnings), `npm run typecheck`, `npm audit` (0), `npm audit --omit=dev` (0).
+- Localized metadata: per-language title/description in translation dictionaries, dynamic updates to `document.title`, meta description, Open Graph, and Twitter tags on language switch; Russian metadata is the static HTML fallback.
+- Translation dictionaries audited: identical structural keys across ru/kk/en, matching array lengths; no untranslated essential text. UTF-8 verified, Kazakh-specific characters render correctly.
 - Language persistence via localStorage, confirmed working; language selector reachable from all sections.
-- Supabase is fully absent from `package.json`/`package-lock.json` — keep it out; project is static.
+- Supabase is fully absent from manifests — keep it out; project is static.
 - No unnecessary dependencies or new functionality; avoid adding UI/icon/theme packages (consistent with global instructions in `.bolt/prompt`).
-- npm reports 13 pre-existing audit advisories; versions intentionally left unchanged (out of scope for verification).
-- `README.md` and `AGENTS.md` verified consistent with the actual project — keep them in sync with any changes.
+- `README.md` and `AGENTS.md` updated with dependency/verification notes — keep them in sync with any future changes.
 
 ## Open questions & assumptions
 
-- Whether the 13 npm audit advisories should ever be addressed (deferred).
+- The 13 npm audit advisories are now resolved; no known pending security issues.
 - Assumed the five images in `dist/images/` are the complete required asset set.
 - Deployed-site verification not yet possible (site undeployed); runtime metadata behavior inferred from build-level checks only.
+- Whether to eventually move off the ESLint 9.39.5 deprecation path (deferred; requires major upgrade).

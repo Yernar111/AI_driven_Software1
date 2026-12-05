@@ -25,6 +25,13 @@ A single-page multilingual portfolio for Suinullayev Yernar, a third-year Comput
 - Tailwind CSS with maintainable custom CSS
 - Lucide React icons
 
+## Dependencies and security
+
+- Runtime dependencies are limited to React, React DOM and Lucide React.
+- TypeScript is pinned to 5.6.3; the ESLint tooling (typescript-eslint 8.74.0) officially supports it.
+- Dependency vulnerabilities are resolved through `npm audit fix` (never with `--force`); the current audit reports zero vulnerabilities in both full and production-only installs.
+- After any dependency change, run `npm ci`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm audit` and `npm audit --omit=dev` before accepting it.
+
 ## Project structure
 
 ```text
