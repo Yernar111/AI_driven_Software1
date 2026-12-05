@@ -65,6 +65,32 @@ npm run build
 
 The generated files are placed in `dist/`.
 
+## Testing
+
+The project has three test layers:
+
+- **Vitest** — unit and integration tests for translation dictionaries, language state, metadata and the certificate dialog (files in `src/test/`).
+- **React Testing Library** — renders real components in jsdom for the integration tests.
+- **Playwright** — end-to-end browser tests against the production build (files in `tests/e2e/`).
+
+Run all unit and integration tests:
+
+```bash
+npm test
+```
+
+Generate a coverage report (written to `coverage/`):
+
+```bash
+npm run test:coverage
+```
+
+Run the Playwright end-to-end suite (starts the preview server automatically; requires `npm run build` first and Playwright browsers installed once via `npx playwright install`):
+
+```bash
+npm run test:e2e
+```
+
 ## InfinityFree deployment
 
 1. Run the production build.

@@ -1,0 +1,79 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+
+actor Visitor
+
+package "Personal Portfolio Website" {
+
+    component "Website Shell" as Shell
+
+    component "Header & Navigation" as Header
+    component "Language Switcher" as Language
+
+    package "Website Sections" {
+        component "Home Section" as Home
+        component "Education Section" as Education
+        component "Academic Portfolio" as Academic
+        component "Hobbies & Activities" as Hobbies
+        component "Skills & Projects" as Projects
+        component "Future Plans" as Future
+        component "Contact Section" as Contact
+        component "Footer" as Footer
+    }
+
+    package "Static Resources" {
+        component "Content Data" as Content
+        component "Translation Dictionaries\n(KZ / RU / EN)" as Translations
+        component "Media Assets" as Assets
+    }
+
+    component "External Profile Links" as Links
+}
+
+database "Browser localStorage" as Storage
+cloud "LinkedIn" as LinkedIn
+cloud "GitHub" as GitHub
+
+Visitor --> Shell
+
+Shell *-- Header
+Shell *-- Language
+Shell *-- Home
+Shell *-- Education
+Shell *-- Academic
+Shell *-- Hobbies
+Shell *-- Projects
+Shell *-- Future
+Shell *-- Contact
+Shell *-- Footer
+
+Header ..> Home : anchor navigation
+Header ..> Education
+Header ..> Academic
+Header ..> Hobbies
+Header ..> Projects
+Header ..> Future
+Header ..> Contact
+
+Language ..> Translations : select language
+Language --> Storage : save / load preference
+
+Home ..> Content
+Education ..> Content
+Academic ..> Content
+Hobbies ..> Content
+Projects ..> Content
+Future ..> Content
+Contact ..> Content
+
+Home ..> Assets : portrait
+Academic ..> Assets : certificates / awards
+
+Projects ..> Links
+Contact ..> Links
+
+Links --> LinkedIn : open profile
+Links --> GitHub : open profile
+
+@enduml

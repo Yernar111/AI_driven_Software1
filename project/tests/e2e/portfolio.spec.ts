@@ -1,26 +1,33 @@
 import { expect, test, type Page } from '@playwright/test';
+import { translations, type Language } from '../../src/data/translations';
 
 const STORAGE_KEY = 'yernar-language';
 
 const copy = {
   ru: {
-    headline: 'Суйнуллаев Ернар',
-    nav: ['Главная', 'Образование', 'Портфолио', 'Интересы', 'Навыки', 'Проекты', 'Планы', 'Контакты'],
-    switchToEn: 'Переключить на английский',
-    title: 'Суйнуллаев Ернар — портфолио AI / ML',
+    headline: translations.ru.hero.headline,
+    nav: Object.values(translations.ru.nav),
+    switchToEn: `${translations.ru.ui.switchTo} ${translations.ru.ui.languageNames.en}`,
+    title: translations.ru.metadata.title,
     lang: 'ru',
-    openCertificate: 'Открыть фотографию документа',
-    closeViewer: 'Закрыть просмотр',
-    navLabel: 'Основная навигация',
+    openCertificate: translations.ru.ui.openCertificate,
+    closeViewer: translations.ru.ui.closeViewer,
+    navLabel: translations.ru.ui.primaryNavigation,
+    openMenu: translations.ru.ui.openMenu,
   },
   en: {
-    headline: 'Suinullayev Yernar',
-    switchToRu: 'Switch to Russian',
-    title: 'Suinullayev Yernar — AI / ML Portfolio',
+    headline: translations.en.hero.headline,
+    switchToRu: `${translations.en.ui.switchTo} ${translations.en.ui.languageNames.ru}`,
+    title: translations.en.metadata.title,
     lang: 'en',
-    navLabel: 'Primary navigation',
   },
 };
+
+const projectTitles = [
+  translations.ru.projectCopy.butterfly.title,
+  translations.ru.projectCopy.qwenFine.title,
+  translations.ru.projectCopy.qwenRag.title,
+];
 
 const sectionIds = ['home', 'education', 'portfolio', 'hobbies', 'skills', 'projects', 'roadmap', 'contact'];
 
@@ -32,7 +39,7 @@ test.describe('homepage', () => {
   test('loads with the Russian hero and all sections present', async ({ page }) => {
     await clearLanguagePreference(page);
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(copy.ru.headline);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.ru.headline);
     for (const id of sectionIds) {
       await expect(page.locator(`#${id}`), `section #${id}`).toHaveCount(1);
     }
@@ -47,7 +54,7 @@ test.describe('navigation', () => {
     for (const label of copy.ru.nav) {
       await expect(nav.getByRole('link', { name: label })).toBeVisible();
     }
-    await nav.getByRole('link', { name: 'Проекты' }).click();
+    await nav.getByRole('link', { name: translations.ru.nav.projects }).click();
     await expect(page.locator('#projects')).toBeInViewport();
   });
 
@@ -55,10 +62,9 @@ test.describe('navigation', () => {
     await clearLanguagePreference(page);
     await page.goto('/');
     await page.setViewportSize({ width: 390, height: 844 });
-    const menuButton = page.getByRole('button', { name: 'Открыть меню' });
-    await menuButton.click();
+    await page.getByRole('button', { name: copy.ru.openMenu }).click();
     const nav = page.getByRole('navigation', { name: copy.ru.navLabel });
-    await nav.getByRole('link', { name: 'Навыки' }).click();
+    await nav.getByRole('link', { name: translations.ru.nav.skills }).click();
     await expect(page.locator('#skills')).toBeInViewport();
   });
 });
@@ -71,7 +77,7 @@ test.describe('language switching and persistence', () => {
     expect(await page.locator('html').getAttribute('lang')).toBe(copy.ru.lang);
 
     await page.getByRole('button', { name: copy.ru.switchToEn }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(copy.en.headline);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.en.headline);
     expect(await page.locator('html').getAttribute('lang')).toBe(copy.en.lang);
     await expect(page).toHaveTitle(copy.en.title);
   });
@@ -80,17 +86,17 @@ test.describe('language switching and persistence', () => {
     await clearLanguagePreference(page);
     await page.goto('/');
     await page.getByRole('button', { name: copy.ru.switchToEn }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(copy.en.headline);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.en.headline);
 
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(copy.en.headline);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.en.headline);
     expect(await page.locator('html').getAttribute('lang')).toBe('en');
   });
 
   test('an invalid stored language safely falls back to Russian', async ({ page }) => {
     await page.addInitScript((key) => window.localStorage.setItem(key, 'xx'), STORAGE_KEY);
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(copy.ru.headline);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.ru.headline);
     expect(await page.locator('html').getAttribute('lang')).toBe('ru');
   });
 });
@@ -134,7 +140,7 @@ test.describe('projects and external links', () => {
     await page.goto('/');
     const projects = page.locator('#projects');
     await expect(projects.locator('article.project-card')).toHaveCount(3);
-    for (const title of ['Butterfly Images Classification', 'Qwen2.5-0.5B-Instruct Fine-Tuning', 'Qwen2.5-0.5B-Instruct with RAG']) {
+    for (const title of projectTitles) {
       await expect(projects.getByRole('heading', { name: title })).toBeVisible();
     }
   });
@@ -142,9 +148,9 @@ test.describe('projects and external links', () => {
   test('external profile links point to the correct destinations', async ({ page }) => {
     await clearLanguagePreference(page);
     await page.goto('/');
-    await expect(page.locator(`a[href="https://www.linkedin.com/in/yernar-suinullayev"]`).first()).toHaveAttribute('target', '_blank');
-    await expect(page.locator(`a[href="https://github.com/Yernar111/DL"]`).first()).toHaveAttribute('rel', 'noreferrer');
-    await expect(page.locator(`a[href="https://github.com/Yernar111/NLP1"]`)).toHaveCount(1);
+    await expect(page.locator('a[href="https://www.linkedin.com/in/yernar-suinullayev"]').first()).toHaveAttribute('target', '_blank');
+    await expect(page.locator('a[href="https://github.com/Yernar111/DL"]').first()).toHaveAttribute('rel', 'noreferrer');
+    await expect(page.locator('a[href="https://github.com/Yernar111/NLP1"]')).toHaveCount(1);
   });
 });
 
@@ -157,7 +163,8 @@ test.describe('responsive layout', () => {
       await expect(page.locator('#contact')).toBeInViewport({ ratio: 0 });
       const overflow = await page.evaluate(() => {
         const doc = document.documentElement;
-        return doc.scrollWidth > doc.clientWidth + 1;
+        const body = document.body;
+        return doc.scrollWidth > doc.clientWidth + 1 || body.scrollWidth > doc.clientWidth + 1;
       });
       expect(overflow, `horizontal overflow at ${viewport.width}px`).toBe(false);
     }

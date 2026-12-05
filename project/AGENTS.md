@@ -43,6 +43,16 @@ This project is a static, single-page personal portfolio for Suinullayev Yernar.
 - Do not claim ownership of certificate or award designs belonging to issuing organizations.
 - Preserve the public LinkedIn and GitHub links provided by the owner.
 
+## Testing conventions
+
+- Unit and integration tests live in `src/test/` and run with Vitest + React Testing Library (`npm test`).
+- End-to-end browser tests live in `tests/e2e/` and run with Playwright (`npm run test:e2e`) against the production build.
+- Import copy from `src/data/translations.ts` in tests instead of duplicating translated strings; duplicated strings drift when dictionaries change.
+- Test rendered behavior through accessible roles and names, not source-code string matching or fragile CSS selectors.
+- Restore global state after each test (`src/test/setup.ts` resets mocks, storage, title and meta fixtures); a failed test must not contaminate later tests.
+- Do not disable or delete meaningful tests to obtain a passing result; fix the defect the test exposes.
+- Generated Playwright output (`test-results/`, `playwright-report/`) is ignored and must not be committed.
+
 ## Acceptance criteria
 
 - All main sections remain available through anchor navigation.
