@@ -1,0 +1,63 @@
+02_Source — Source Code and Repository Reference
+Software Engineering — TSIS #01
+Project: Multilingual Personal Portfolio Website
+Student: Suinullayev Yernar
+
+1. Primary source repository
+GitHub repository:
+https://github.com/Yernar111/AI_driven_Software1
+
+Deployed application source (release v1.0.0):
+https://github.com/Yernar111/AI_driven_Software1/tree/v1.0.0/project
+
+The repository is public. The application source is stored in the project/ directory. The v1.0.0 tag identifies the source version associated with the deployed production release.
+
+2. Main source files and project guidance
+Application README:
+https://github.com/Yernar111/AI_driven_Software1/blob/v1.0.0/project/README.md
+
+AI/developer repository instructions:
+https://github.com/Yernar111/AI_driven_Software1/blob/v1.0.0/project/AGENTS.md
+
+Key application files and directories:
+- project/src/App.tsx — single-page portfolio composition and interface behavior.
+- project/src/data/translations.ts — Russian, Kazakh and English content dictionaries.
+- project/src/index.css — visual system, responsive styles and accessibility states.
+- project/src/main.tsx — application entry point.
+- project/public/images/ — supplied portrait and achievement photographs.
+- project/public/fonts/ — locally hosted font files and their license notices.
+- project/src/test/ — unit and integration tests.
+- project/tests/e2e/ — Playwright end-to-end tests.
+
+The README documents the technology stack, setup, development, production build, tests and InfinityFree deployment steps. AGENTS.md documents architecture, project scope, coding conventions, language requirements, privacy constraints, testing conventions and acceptance criteria.
+
+3. Editable PlantUML diagram source files:
+/use_case_diagram.uml
+/component_diagram.uml
+/use_case_description.txt
+2 screenshots
+
+The diagrams are also rendered in Report.pdf, Task 3 section. The UML source files are supplied separately so that the models can be opened and edited rather than only viewed as images.
+
+4. Third-party asset and license information
+The application includes the Manrope and DM Mono font families as local WOFF2 assets. Their license notices are included in the repository:
+- Manrope: project/public/fonts/OFL-manrope.txt
+  https://github.com/Yernar111/AI_driven_Software1/blob/v1.0.0/project/public/fonts/OFL-manrope.txt
+- DM Mono: project/public/fonts/OFL-dmmono.txt
+  https://github.com/Yernar111/AI_driven_Software1/blob/v1.0.0/project/public/fonts/OFL-dmmono.txt
+
+Both font license files identify the SIL Open Font License, Version 1.1 (OFL-1.1), and include the copyright notices and license text.
+
+5. Original photographs and certificate artwork
+The portrait and photographs of the student's certificates and awards were supplied by the student, who took the photographs. The issuing organizations retain ownership of the original certificate and award designs. The project does not claim ownership of those designs; the photographs are presented as evidence of the student's achievements.
+
+6. License of the original portfolio source
+The repository does not identify a separate project-wide open-source license for the student-authored portfolio source. Public repository access is provided for review of this coursework; no additional permission to reuse the original source code or personal photographs should be inferred from the repository being public. Third-party font files remain subject to their included OFL-1.1 notices.
+
+7. Version reference
+Release: v1.0.0
+Release page:
+https://github.com/Yernar111/AI_driven_Software1/releases/tag/v1.0.0
+
+Deployed source commit:
+cb0ec6fcb29ede13de46d27e60ce5104b45c723f

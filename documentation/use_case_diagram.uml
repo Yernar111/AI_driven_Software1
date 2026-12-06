@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+
+actor Visitor
+actor Recruiter
+actor "IT Community Member" as ITMember
+
+actor LinkedIn
+actor GitHub
+
+Recruiter --|> Visitor
+ITMember --|> Visitor
+
+rectangle "Personal Portfolio Website" {
+
+    usecase "UC-01\nView Homepage" as UC01
+    usecase "UC-02\nNavigate Between Sections" as UC02
+    usecase "UC-03\nSwitch Language" as UC03
+
+    usecase "UC-04\nView Education" as UC04
+    usecase "UC-05\nView Academic Portfolio" as UC05
+    usecase "UC-06\nView Hobbies and Activities" as UC06
+    usecase "UC-07\nView Skills and Projects" as UC07
+    usecase "UC-08\nView Future Plans" as UC08
+
+    usecase "UC-09\nView Contact Information\nand Privacy Statement" as UC09
+    usecase "UC-10\nOpen LinkedIn Profile" as UC10
+    usecase "UC-11\nOpen GitHub Profile" as UC11
+}
+
+Visitor --> UC01
+Visitor --> UC02
+Visitor --> UC03
+Visitor --> UC04
+Visitor --> UC05
+Visitor --> UC06
+Visitor --> UC07
+Visitor --> UC08
+Visitor --> UC09
+Visitor --> UC10
+Visitor --> UC11
+
+LinkedIn -- UC10
+GitHub -- UC11
+
+@enduml

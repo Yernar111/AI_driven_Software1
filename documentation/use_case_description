@@ -1,0 +1,6 @@
+Use Case Diagram illustrates how visitors interact with the personal portfolio website.
+
+The main actor is a Visitor, which includes two specialized audience groups:
+Recruiters and IT Community Members. Visitors can browse the homepage, navigate between content sections, switch languages and explore the student's educational background, achievements, hobbies, skills, projects and future plans.
+
+The Contact section provides links to external professional platforms, LinkedIn and GitHub. The website does not require user registration or authentication because it is designed as a publicly accessible personal portfolio.
