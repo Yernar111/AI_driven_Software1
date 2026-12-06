@@ -50,7 +50,7 @@ The following additional test cases were executed:
 | TC-18 | Privacy | Verify that no unnecessary personal data is collected. | Pass |
 | TC-19 | Security | Inspect source files and repository for exposed secrets. | Pass |
 | TC-20 | Automated | Run production build, lint, TypeScript and automated test suites. | Pass |
-| TC-21 | Deployment | Verify the published website through HTTPS. | Pending — T8 |
+| TC-21 | Deployment | Verify the published website through HTTPS. | Pass |
 
 ### Additional Notes
 

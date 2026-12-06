@@ -1,6 +1,6 @@
 # Agentic Code Review — Decisions
 
-Record of the 2025-12 code review findings and the actions taken. Findings follow the IDs from the review report.
+Record of the 2026-12 code review findings and the actions taken. Findings follow the IDs from the review report.
 
 ## F-01, F-02 — Playwright test improvements — Accepted
 

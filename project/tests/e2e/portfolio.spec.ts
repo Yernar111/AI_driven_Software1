@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { translations, type Language } from '../../src/data/translations';
+import { translations } from '../../src/data/translations';
 
 const STORAGE_KEY = 'yernar-language';
 

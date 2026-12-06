@@ -243,8 +243,7 @@ describe('certificate lightbox', () => {
 
     await user.click(certificateButtons()[2]);
     const dialog = screen.getByRole('dialog');
-    // Click the overlay itself (the dialog element), not the inner panel.
-    await user.click(dialog, { detail: 0, pointer: { coordinates: { x: 2, y: 2 } } } as never);
+    await user.click(dialog);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
